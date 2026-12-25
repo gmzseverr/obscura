@@ -2,19 +2,17 @@
 import { useEffect, useState } from "react"
 
 export default function Landing({ onStart }: { onStart: () => void }) {
-  const [now, setNow] = useState<Date | null>(null) // null ile başla
-  const [mounted, setMounted] = useState(false)
+  const [now, setNow] = useState<Date | null>(null)
 
   useEffect(() => {
-    // İlk mount'ta zamanı set et
-    setMounted(true)
-    setNow(new Date())
-    
-    const interval = setInterval(() => {
-      setNow(new Date())
-    }, 1000)
-    
-    return () => clearInterval(interval)
+    const updateClock = () => setNow(new Date())
+    const initialTick = setTimeout(updateClock, 0)
+    const interval = setInterval(updateClock, 1000)
+
+    return () => {
+      clearTimeout(initialTick)
+      clearInterval(interval)
+    }
   }, [])
 
   const date = now
@@ -83,7 +81,7 @@ export default function Landing({ onStart }: { onStart: () => void }) {
           <p className="text-white/50 text-[9px] mb-1 tracking-wider">
             SYSTEM TIME
           </p>
-          {mounted ? (
+          {now ? (
             <>
               <p className="text-[13px] tracking-wide">{time}</p>
               <p className="text-[11px] text-white/50 mt-0.5">{date}</p>
