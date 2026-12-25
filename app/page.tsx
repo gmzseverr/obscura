@@ -24,8 +24,8 @@ export default function Home() {
     setAppState('landing')
   }
 
-  const handleDownload = () => {
-    downloadPhotoStrip(photos)
+  const handleDownload = async () => {
+    await downloadPhotoStrip(photos)
   }
 
   return (
